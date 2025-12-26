@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USDT Memo / Tag 使用说明与常见问题（SEO14）</title>
+  <meta name="description" content="说明 USDT Memo/Tag 的含义、常见使用场景、未填写可能导致的问题，并提供自检步骤与FAQ。">
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="./" />
+
+  <style>
+    :root{
+      --bg:#020617;
+      --card:rgba(15,23,42,.96);
+      --line:rgba(148,163,184,.45);
+      --text:rgba(248,250,252,.96);
+      --muted:rgba(148,163,184,.92);
+      --accent:#22c55e;
+      --accent2:#38bdf8;
+      --warn:#f97316;
+      --shadow:0 20px 60px rgba(0,0,0,.65);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 12% 0%, rgba(56,189,248,.28), transparent 60%),
+        radial-gradient(900px 520px at 90% 22%, rgba(34,197,94,.22), transparent 60%),
+        linear-gradient(180deg,#020617,#020617);
+      line-height:1.75;
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:40px 18px 90px}
+    .hero{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(15,23,42,.96));
+      border-radius:22px;
+      padding:26px 22px 24px;
+      box-shadow:var(--shadow);
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 12px;border-radius:999px;
+      background:rgba(34,197,94,.18);
+      border:1px solid rgba(34,197,94,.5);
+      font-size:13px;font-weight:800;color:var(--accent);
+    }
+    .title{margin:14px 0 6px;font-size:30px}
+    .sub{margin:0;color:var(--muted);max-width:920px;font-size:15px}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--line);
+      background:var(--card);
+      border-radius:18px;
+      padding:18px 18px 16px;
+    }
+    .h2{margin:0 0 10px;font-size:18px}
+    .h3{margin:18px 0 8px;font-size:16px}
+    .list{margin:8px 0 0;padding-left:18px;font-size:14px}
+    .list li{margin:6px 0}
+    .note{
+      margin-top:12px;padding:12px 14px;border-radius:14px;
+      border:1px dashed rgba(34,197,94,.55);
+      background:rgba(22,163,74,.18);
+      font-size:13px;color:#bbf7d0;
+    }
+    .warn{
+      margin-top:12px;padding:12px 14px;border-radius:14px;
+      border:1px dashed rgba(249,115,22,.7);
+      background:rgba(248,113,22,.18);
+      font-size:13px;color:#fed7aa;
+    }
+
+    .steps{counter-reset:s;margin:10px 0 0;padding:0;list-style:none}
+    .steps li{
+      counter-increment:s;
+      margin:10px 0;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(2,6,23,.35);
+      font-size:14px;
+    }
+    .steps li:before{
+      content:"步骤 " counter(s);
+      display:inline-flex;
+      margin-bottom:6px;
+      font-weight:900;
+      color:var(--accent2);
+    }
+
+    .faq{margin-top:18px}
+    .faq h2{font-size:18px;margin:0 0 8px}
+    .faq details{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background:rgba(15,23,42,.96);
+      margin-top:8px;
+      font-size:14px;
+    }
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq p{margin:8px 0 0;color:var(--muted)}
+    .foot{margin-top:20px;color:rgba(148,163,184,.9);font-size:12px;text-align:center}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"USDT Memo / Tag 使用说明与常见问题（SEO14）",
+    "description":"说明 USDT Memo/Tag 的含义、使用场景与常见问题，并提供自检建议。",
+    "inLanguage":"zh-CN"
+  }
+  </script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">SEO14 · Memo / Tag 使用说明</div>
+    <h1 class="title">USDT Memo / Tag 是什么？需要填吗？</h1>
+    <p class="sub">
+      一些平台在充值 USDT 时会要求填写 Memo / Tag（也可能叫 Destination Tag、Payment ID）。
+      本页用最简单的方式解释它的作用、什么时候必须填，以及忘记填写时如何自检。
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 class="h2">一、Memo / Tag 的作用</h2>
+      <ul class="list">
+        <li>在部分平台中：很多用户共用同一个充值地址</li>
+        <li>Memo/Tag 用于区分“这笔钱属于哪个账户”</li>
+        <li>地址 + Memo/Tag 才是完整的入账信息</li>
+      </ul>
+      <div class="note">✅ 如果充值页面提示“必填”，就必须按页面提供的内容填写。</div>
+    </div>
+
+    <div class="card">
+      <h2 class="h2">二、什么时候必须填写？</h2>
+      <ul class="list">
+        <li>充值页面显示 Memo/Tag 字段，并标注必填</li>
+        <li>页面提示“缺少 Memo/Tag 可能导致不到账”</li>
+        <li>帮助中心或说明文档明确要求</li>
+      </ul>
+      <div class="warn">⚠️ 只核对地址不够，Memo/Tag 也是关键字段。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2 class="h2">三、忘记填写 Memo / Tag 会怎样？</h2>
+    <ul class="list">
+      <li>链上交易可能是成功的（TXID 可查）</li>
+      <li>资金到达平台“总地址”</li>
+      <li>但系统无法自动匹配到你的账户，导致不到账</li>
+    </ul>
+    <div class="warn">⚠️ 通常需要提供 TXID、时间、金额、地址等信息，协助人工处理。</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2 class="h2">四、自检步骤（按顺序）</h2>
+    <ol class="steps">
+      <li>确认充值页面是否提示需要 Memo/Tag</li>
+      <li>核对你转账时填写的 Memo/Tag 是否正确</li>
+      <li>保存 TXID，在链上确认交易状态是否成功</li>
+      <li>记录网络、金额、时间、地址、Memo/Tag，准备联系支持</li>
+    </ol>
+    <div class="note">✅ 信息越完整，处理越快。</div>
+  </div>
+
+  <div class="faq">
+    <h2>五、常见问题（FAQ）</h2>
+    <details>
+      <summary>所有 USDT 转账都需要 Memo / Tag 吗？</summary>
+      <p>不是。是否需要以充值页面说明为准。个人钱包地址通常不需要。</p>
+    </details>
+    <details>
+      <summary>充值页没显示 Memo/Tag 字段怎么办？</summary>
+      <p>通常代表本次充值不需要 Memo/Tag，以页面提示为准。</p>
+    </details>
+    <details>
+      <summary>忘记填 Memo/Tag 资金还在吗？</summary>
+      <p>多数情况下资金在平台总地址上，需要平台支持协助匹配入账。</p>
+    </details>
+  </div>
+
+  <div class="foot">SEO14 · GitHub Pages｜USDT Memo / Tag 使用说明与FAQ</div>
+</div>
+</body>
+</html>
